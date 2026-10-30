@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10131a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shadow Boxing">
+<title>Shadow Boxing — by Pawating</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-skin="shadow">
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brandmark" aria-hidden="true">SB</div>
+    <div class="titles">
+      <h1 id="gameTitle">Shadow Boxing</h1>
+      <p class="credit">by Pawating</p>
+    </div>
+    <div class="topbtns">
+      <button id="skinBtn" class="chip-btn" type="button" title="Switch skin">Skin: Shadow</button>
+      <button id="soundBtn" class="chip-btn" type="button" title="Toggle sound">Sound: On</button>
+    </div>
+  </header>
+
+  <section class="statusbar" aria-label="Scoreboard">
+    <div class="stat"><span class="stat-label">Score</span><span class="stat-val" id="scoreVal">0</span></div>
+    <div class="stat"><span class="stat-label">Best</span><span class="stat-val" id="bestVal">0</span></div>
+    <div class="stat"><span class="stat-label">Streak</span><span class="stat-val" id="streakVal">0</span></div>
+    <div class="stat hearts-stat"><span class="stat-label">Lives</span><span class="hearts" id="heartsVal" aria-label="3 hearts"></span></div>
+    <div class="stat"><span class="stat-label">Round</span><span class="stat-val" id="roundVal">–</span></div>
+    <button id="homeBtn" class="chip-btn ghost" type="button" title="Back to start screen">⌂ Home</button>
+  </section>
+
+  <main class="stage" id="stage">
+    <div class="persona-row">
+      <div class="persona-tag" id="personaTag">Captain Cham</div>
+      <div class="bubble" id="bubble">Ready when you are.</div>
+    </div>
+
+    <div class="arena">
+      <div class="rival-wrap" id="rivalWrap">
+        <svg id="rivalSvg" viewBox="0 0 200 200" role="img" aria-label="Rival character">
+          <circle cx="100" cy="104" r="62" class="face"/>
+          <path id="accCap" class="acc-cap" d="M40 92 a60 60 0 0 1 120 0 z"/>
+          <rect id="accCapBrim" class="acc-cap" x="34" y="88" width="132" height="10" rx="5"/>
+          <g id="accGlasses" class="acc" style="display:none">
+            <rect x="58" y="96" width="34" height="22" rx="6" class="acc-dark"/>
+            <rect x="108" y="96" width="34" height="22" rx="6" class="acc-dark"/>
+            <rect x="90" y="104" width="20" height="5" class="acc-dark"/>
+          </g>
+          <g id="accFace">
+            <circle cx="78" cy="106" r="6" class="eye"/>
+            <circle cx="122" cy="106" r="6" class="eye"/>
+          </g>
+          <g id="accBrows" class="acc" style="display:none">
+            <rect x="62" y="88" width="32" height="9" rx="4" class="acc-gray"/>
+            <rect x="106" y="88" width="32" height="9" rx="4" class="acc-gray"/>
+          </g>
+          <g id="accFreckles" class="acc" style="display:none">
+            <circle cx="66" cy="122" r="2.6" class="freckle"/><circle cx="76" cy="126" r="2.6" class="freckle"/>
+            <circle cx="124" cy="126" r="2.6" class="freckle"/><circle cx="134" cy="122" r="2.6" class="freckle"/>
+          </g>
+          <path id="accMustache" class="acc acc-gray" style="display:none" d="M72 138 q14 -10 28 0 q14 -10 28 0 q-4 12 -28 8 q-24 4 -28 -8z"/>
+          <path id="mouth" class="mouth" d="M84 140 q16 10 32 0"/>
+        </svg>
+        <div class="point-arrow" id="pointArrow" aria-hidden="true">➤</div>
+      </div>
+
+      <div class="you-wrap">
+        <svg id="youSvg" viewBox="0 0 100 100" role="img" aria-label="Your character">
+          <circle cx="50" cy="52" r="34" class="you-face"/>
+          <g id="youEyes">
+            <circle cx="39" cy="50" r="4" class="eye"/>
+            <circle cx="61" cy="50" r="4" class="eye"/>
+            <circle cx="50" cy="60" r="3" class="eye"/>
+          </g>
+          <path class="mouth" d="M40 70 q10 6 20 0"/>
+        </svg>
+        <div class="you-label" id="youLabel">YOU</div>
+      </div>
+    </div>
+
+    <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+    <div class="callout" id="callout">Pick a rival, then hit START.</div>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <h2 id="overlayTitle">Shadow Boxing</h2>
+        <p class="overlay-sub" id="overlaySub">He points. You look — anywhere but there.</p>
+        <div class="overlay-stats" id="overlayStats" style="display:none"></div>
+        <div class="picker-label" id="pickerLabel">Choose your rival</div>
+        <div class="picker" id="picker"></div>
+        <div class="overlay-btns">
+          <button id="overlayMainBtn" class="big-btn" type="button">▶ Start</button>
+          <button id="overlayResumeBtn" class="big-btn secondary" type="button" style="display:none">Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="floats" id="floats" aria-hidden="true"></div>
+  </main>
+
+  <section class="controls" aria-label="Direction controls">
+    <div class="dpad">
+      <span class="cell empty"></span>
+      <button class="pad" data-dir="up" type="button" aria-label="Look up">▲</button>
+      <span class="cell empty"></span>
+      <button class="pad" data-dir="left" type="button" aria-label="Look left">◀</button>
+      <button class="pad center" id="centerBtn" type="button" aria-label="Start">START</button>
+      <button class="pad" data-dir="right" type="button" aria-label="Look right">▶</button>
+      <span class="cell empty"></span>
+      <button class="pad" data-dir="down" type="button" aria-label="Look down">▼</button>
+      <span class="cell empty"></span>
+    </div>
+  </section>
+
+  <footer class="rules" aria-label="How to play">
+    <div class="rule"><strong>Don't match him.</strong> Look any way except where he points.</div>
+    <div class="rule"><strong>Same way = caught.</strong> Costs a heart. 3 hearts per run.</div>
+    <div class="rule"><strong>Fast pays.</strong> Lightning dodge +50, sharp dodge +25.</div>
+    <div class="rule"><strong>Every 5 dodges</strong> you point — catch him for +250.</div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
