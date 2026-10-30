@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Chant bubble popping in on each beat */
+@keyframes sb-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.sb-pop {
+  animation: sb-pop 160ms ease-out both;
+}
+
+/* Floating score text (+50, +250, ...) — sits in the stage's bottom band,
+   so the drift stays short: it must never rise into the rival's face */
+@keyframes sb-float {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(-4px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px) scale(1);
+    opacity: 0;
+  }
+}
+.sb-float {
+  animation: sb-float 900ms ease-out both;
+}
+
+/* Caught shake */
+@keyframes sb-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.sb-shake {
+  animation: sb-shake 320ms ease-in-out;
+}
+
+/* Idle bob for the rival while waiting */
+@keyframes sb-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.sb-bob {
+  animation: sb-bob 1600ms ease-in-out infinite;
+}
+
+/* Point reveal snap */
+@keyframes sb-snap {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.sb-snap {
+  animation: sb-snap 180ms ease-out;
+}

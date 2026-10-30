@@ -14,6 +14,24 @@ and the sound is synthesized WebAudio.
 
 Branding: presented by **Pawating** / Pawating Group (text branding only).
 
+## Repository generations
+
+The integrated TypeScript app at the repository root is now canonical. It
+builds both the Reddit version and the installable controls/head-camera PWA.
+The earlier GitHub history is preserved alongside it:
+
+- `reddit/` — the original seeded Devvit source, including the pending v0.0.5
+  mobile-popup fix. It is retained for historical comparison; use the root
+  source for new work.
+- `pawating-web/` — the original plain HTML/CSS/JS standalone pilot.
+- `PLAYTEST-NOTES.md`, `for-real-mode-design.md`, and
+  `reddit-private-feeds-note-2026-10-27.md` — original product and release
+  notes.
+
+Locked game law from the pilot remains in force: the reaction window opens at
+700 ms and floors at 350 ms. Brand colors are Key `#E01F26`, Base `#0D0D0D`,
+and Pin `#8C6D1D`. The planned Telegram Mini App remains future expansion work.
+
 ## Two complete versions
 
 The recovered Reddit build and the new standalone app share the same tested
