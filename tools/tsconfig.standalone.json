@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/standalone",
+    "tsBuildInfoFile": "../dist/types/standalone/tsconfig.tsbuildinfo",
+    "customConditions": ["browser"],
+    "rootDir": "../src"
+  },
+  "include": [
+    "../src/standalone/**/*",
+    "../src/client/**/*",
+    "../src/shared/**/*"
+  ],
+  "exclude": ["../src/**/*.test.ts"]
+}

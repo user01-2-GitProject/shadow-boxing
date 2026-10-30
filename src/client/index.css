@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+@source './';
+@source '../standalone';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+@media (max-height: 700px) {
+  .sb-menu {
+    gap: 0.2rem;
+    padding-inline: 0.5rem;
+  }
+
+  .sb-menu-title > :nth-child(2) {
+    font-size: 1.35rem;
+  }
+
+  .sb-menu-title > :nth-child(3),
+  .sb-menu-meta,
+  .sb-mode-label,
+  .sb-camera-privacy {
+    display: none;
+  }
+
+  .sb-menu-personas,
+  .sb-menu-skins {
+    gap: 0.2rem;
+  }
+
+  .sb-menu-personas button,
+  .sb-menu-skins button {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.65rem;
+    line-height: 1rem;
+  }
+}
+
+/* Chant bubble popping in on each beat */
+@keyframes sb-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.sb-pop {
+  animation: sb-pop 160ms ease-out both;
+}
+
+/* Floating score text (+50, +250, ...) drifting up and fading */
+@keyframes sb-float {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(-6px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-46px) scale(1);
+    opacity: 0;
+  }
+}
+.sb-float {
+  animation: sb-float 900ms ease-out both;
+}
+
+/* Caught shake */
+@keyframes sb-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.sb-shake {
+  animation: sb-shake 320ms ease-in-out;
+}
+
+/* Idle bob for the rival while waiting */
+@keyframes sb-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.sb-bob {
+  animation: sb-bob 1600ms ease-in-out infinite;
+}
+
+/* Point reveal snap */
+@keyframes sb-snap {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.sb-snap {
+  animation: sb-snap 180ms ease-out;
+}
